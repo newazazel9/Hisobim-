@@ -1,11 +1,99 @@
-<!DOCTYPE html>  <html lang="ru">  
-<head>  
-    <meta charset="UTF-8">  
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-    <title>HISOBIM</title>  
-</head>  
-<body>  
-    <h1>HISOBIM</h1>  
-    <p>Система управления торговлей</p>  
-</body>  
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HISOBIM</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f4f8;
+            color: #202b3c;
+        }
+
+        header {
+            background: #173b67;
+            color: white;
+            padding: 22px 18px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #d5e2f2;
+        }
+
+        main {
+            padding: 18px;
+        }
+
+        .welcome {
+            margin-bottom: 20px;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .item {
+            background: white;
+            padding: 22px 12px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px #0000000d;
+            font-size: 16px;
+            font-weight: bold;
+            min-height: 95px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #78869a;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HISOBIM</h1>
+    <p>Система управления торговлей</p>
+</header>
+
+<main>
+    <div class="welcome">
+        <h2>Главное меню</h2>
+        <p>Добро пожаловать!</p>
+    </div>
+
+    <div class="menu">
+        <div class="item">📦 Товары</div>
+        <div class="item">🛒 Продажи</div>
+        <div class="item">🏬 Склад</div>
+        <div class="item">💰 Финансы</div>
+        <div class="item">📊 Отчёты</div>
+        <div class="item">⚙️ Настройки</div>
+    </div>
+</main>
+
+<footer>
+    HISOBIM © 2026
+</footer>
+
+</body>
 </html>
