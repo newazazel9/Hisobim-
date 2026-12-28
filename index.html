@@ -2,325 +2,162 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10111b">
-<title>ZIRK AI</title>
-
-.helper{
-background:#222238;
-border:1px solid #7653c8;
-border-radius:15px;
-padding:16px;
-margin-bottom:22px;
-}
-.helper h3{margin-top:0}
-.helper select{
-width:100%;
-background:#11121e;
-color:white;
-border:1px solid #393a50;
-border-radius:11px;
-padding:13px;
-font:inherit;
-}
-  <style>
-*{box-sizing:border-box}
-body{margin:0;background:#10111b;color:white;font-family:Arial,sans-serif}
-header{padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303146}
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#a78bfa}
-button{cursor:pointer;border:0;border-radius:11px;padding:12px 16px;font-size:14px}
-.menu-button,.secondary{background:#292a3d;color:white}
-main{max-width:850px;margin:auto;padding:22px 17px}
-.hero{text-align:center;padding:35px 5px}
-.hero h1{font-size:38px;margin:0 0 12px}
-.hero h1 span{color:#a78bfa}
-.muted{color:#a5a6b8;line-height:1.6}
-.section-title{font-size:21px;margin:25px 0 15px}
-.tools,.templates{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.tool,.template,.panel{background:#1b1c2b;border:1px solid #303146;border-radius:15px;padding:18px}
-.tool{cursor:pointer;min-height:130px}
-.tool:active,.template:active{border-color:#a78bfa}
-.emoji{font-size:29px;margin-bottom:12px}
-.tool h3,.template h3{margin:0 0 8px}
-.tool p,.template p{font-size:13px;color:#a5a6b8;line-height:1.5;margin:0}
-.hidden{display:none!important}
-.back{margin-bottom:20px}
-.tabs{display:flex;gap:10px;margin:20px 0}
-.tabs button{flex:1;background:#292a3d;color:white}
-.tabs button.active{background:#7653c8}
-label{display:block;margin:17px 0 8px;font-size:14px}
-textarea,input{width:100%;background:#11121e;color:white;border:1px solid #393a50;border-radius:11px;padding:13px;font:inherit}
-textarea{min-height:115px;resize:vertical}
-.primary{background:#8b68df;color:white;font-weight:bold;width:100%;margin-top:17px}
-.template{cursor:pointer}
-.template.selected{border:1px solid #a78bfa;background:#28223c}
-.upload{display:block;background:#292a3d;padding:15px;border-radius:11px;text-align:center;cursor:pointer}
-.upload input{display:none}
-#preview{max-width:100%;max-height:220px;margin-top:12px;border-radius:12px;display:none}
-.notice{font-size:12px;color:#a5a6b8;margin-top:15px;line-height:1.5}
-footer{text-align:center;padding:30px;color:#77798e;font-size:12px}
-@media(max-width:380px){.tools,.templates{grid-template-columns:1fr}.hero h1{font-size:32px}}
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111a">
+<title>ZIRK AI — творческая мастерская</title>
+<style>
+:root{--bg:#0d0e15;--panel:#151722;--panel2:#1b1e2b;--line:#292d3d;--text:#f3f4fb;--muted:#9da3b8;--accent:#8b7cff;--accent2:#45d6c5;--danger:#ff7185;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#252044 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:22px 15px;background:#10121beF;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:20px;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;padding:3px 10px 18px;font-size:23px;font-weight:850;letter-spacing:1px}.logo-mark{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#10111a;font-weight:900}
+.nav-label{padding:0 11px;color:#747b92;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;color:#b9bfd1;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#25283a;color:white}.nav .ico{width:20px;text-align:center;font-size:17px}.side-note{margin-top:auto;padding:14px;border:1px solid var(--line);border-radius:15px;color:var(--muted);font-size:12px}
+.main{min-width:0;padding:25px clamp(16px,3vw,42px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:27px}.eyebrow{font-size:12px;color:var(--accent2);font-weight:800;letter-spacing:1px;text-transform:uppercase}.top-title{font-size:25px;font-weight:800;margin:3px 0}.top-actions{display:flex;gap:9px}.pill{border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:99px;color:var(--muted);font-size:12px}
+.page{display:none}.page.active{display:block}.hero{padding:clamp(22px,4vw,42px);border:1px solid #34314f;border-radius:25px;background:linear-gradient(115deg,#24213c,#191d2d 65%,#153238);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:7%;top:-45px;font-size:210px;color:#ffffff09}.hero h1{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:10px 0;max-width:680px}.hero p{color:#b9bfd1;max-width:620px;margin:0 0 22px}.btn{border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(135deg,var(--accent),#6d63d9);font-weight:750;color:white}.btn:hover{filter:brightness(1.1)}.btn.secondary{background:#292d40;border:1px solid #3a4057;color:#e8eaff}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.btn.danger{background:#542b3b}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.tile{background:linear-gradient(145deg,#1b1e2c,#151722);border:1px solid var(--line);border-radius:17px;padding:18px;min-height:145px;text-align:left;transition:.18s}.tile:hover{transform:translateY(-3px);border-color:#6860a8}.tile .big{font-size:27px}.tile h3{margin:10px 0 3px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:19px;margin-bottom:15px}.panel h3{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;color:#c8cce0;font-weight:650}.field input,.field textarea,.field select,.search{width:100%;background:#10121c;border:1px solid #34384c;border-radius:11px;padding:11px 12px;color:var(--text);outline:none}.field input:focus,.field textarea:focus,.field select:focus,.search:focus{border-color:var(--accent)}textarea{min-height:110px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#1b1e2b;color:#c5c9d8;border-radius:99px;padding:7px 11px;font-size:12px}.chip.active{border-color:var(--accent);background:#302b50;color:white}.template-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.template{border:1px solid var(--line);background:#191c29;border-radius:14px;padding:13px;text-align:left}.template:hover,.template.selected{border-color:var(--accent);background:#26233c}.template b{display:block;font-size:13px}.template span{font-size:11px;color:var(--muted)}
+.notice{padding:12px 14px;background:#202336;border:1px solid #343953;border-radius:12px;color:#bdc4da;font-size:12px;margin:12px 0}.notice strong{color:white}.preview{min-height:180px;border:1px dashed #444a62;border-radius:14px;display:grid;place-items:center;text-align:center;padding:18px;color:var(--muted);overflow:hidden}.preview img{max-width:100%;max-height:440px;border-radius:10px}.hidden{display:none!important}.file-label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#202334;border-radius:11px;padding:10px 13px;cursor:pointer}.file-label input{display:none}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.mini-card{background:#191c29;border:1px solid var(--line);border-radius:15px;padding:15px}.mini-card h4{margin:0 0 5px}.mini-card p{margin:0;color:var(--muted);font-size:12px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:15px}
+.editor-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.8fr);gap:14px}.canvas-wrap{background:#0b0c12;border:1px solid var(--line);border-radius:14px;min-height:330px;display:grid;place-items:center;overflow:hidden;padding:10px}.canvas-wrap canvas{max-width:100%;max-height:520px;object-fit:contain}.range{width:100%;accent-color:var(--accent)}.post{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#8b7cff,#45d6c5);display:grid;place-items:center;color:#111;font-weight:900;flex:none}.bottom-nav{display:none}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.template-grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:720px){.app{display:block}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:auto;padding:7px 5px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:#11131df5}.logo,.nav-label,.side-note{display:none}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{padding:7px 5px;display:grid;justify-items:center;gap:1px;font-size:10px;flex:1;text-align:center}.nav .ico{font-size:17px}.main{padding:18px 13px 95px}.topbar{margin-bottom:18px}.top-title{font-size:21px}.top-actions .pill{display:none}.hero{border-radius:19px}.grid{gap:9px}.tile{padding:13px;min-height:132px}.two,.editor-layout{grid-template-columns:1fr}.template-grid,.cards{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}.three{grid-template-columns:1fr 1fr}}
 </style>
 </head>
-
 <body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo"><span class="logo-mark">Z</span> ZIRK AI</div>
+  <div class="nav-label">Рабочее пространство</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Главная</button>
+    <button data-page="create"><span class="ico">✦</span>Создание</button>
+    <button data-page="editor"><span class="ico">▧</span>Редактор</button>
+    <button data-page="workshop"><span class="ico">▣</span>Мастерская</button>
+    <button data-page="community"><span class="ico">◎</span>Сообщество</button>
+    <button data-page="messages"><span class="ico">✉</span>Сообщения</button>
+    <button data-page="profile"><span class="ico">◉</span>Профиль</button>
+    <button data-page="help"><span class="ico">?</span>Помощь</button>
+  </nav>
+  <div class="side-note">Первая версия ZIRK AI<br><br>Сайт работает как бесплатный прототип. Файлы и черновики хранятся на этом устройстве.</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">Твоя творческая платформа</div><div class="top-title" id="pageTitle">Главная</div></div><div class="top-actions"><span class="pill">Бесплатный прототип</span><span class="pill">ZIRK AI · 0.1</span></div></header>
 
-<header>
-<div class="logo">ZIRK <span>AI</span></div>
-<button class="menu-button" onclick="goHome()">Главная</button>
-</header>
-
-<main>
-
-<section id="home">
-<div class="hero">
-<h1>Твори <span>без границ</span></h1>
-<p class="muted">Твои идеи — наши возможности. Создавай с помощью искусственного интеллекта.</p>
-</div>
-
-<h2 class="section-title">Что ты хочешь создать?</h2>
-
-<div class="tools">
-<div class="tool" onclick="openImages()">
-<div class="emoji">🎨</div>
-<h3>Изображения</h3>
-<p>Фотографии, персонажи и иллюстрации.</p>
-</div>
-
-<div class="tool">
-<div class="emoji">🎬</div>
-<h3>Видео</h3>
-<p>Создание видеороликов и анимации.</p>
-</div>
-
-<div class="tool">
-<div class="emoji">📊</div>
-<h3>Презентации</h3>
-<p>Слайды для учёбы и работы.</p>
-</div>
-
-<div class="tool">
-<div class="emoji">📄</div>
-<h3>Документы</h3>
-<p>Рефераты, доклады и другие материалы.</p>
-</div>
-</div>
-
-<div class="panel" style="margin-top:22px">
-<h3>✨ Твоя творческая мастерская</h3>
-<p class="muted">Все твои будущие проекты будут собраны в одном месте.</p>
-</div>
+<section class="page active" id="home">
+  <div class="hero"><div class="eyebrow">Создавай. Изменяй. Вдохновляй.</div><h1>Твои идеи заслуживают стать реальностью.</h1><p>Создавай изображения, планируй видео, готовь презентации и документы. Начни с готовой идеи или опиши свою.</p><button class="btn" onclick="go('create')">Начать создание →</button></div>
+  <div class="section-head"><div><h2>Что будем создавать?</h2><p>Выбери нужный инструмент</p></div></div>
+  <div class="grid">
+    <button class="tile" onclick="setType('Изображение');go('create')"><div class="big">🖼️</div><h3>Изображения</h3><p>Идеи, стили, референсы и описание</p></button>
+    <button class="tile" onclick="setType('Видео');go('create')"><div class="big">🎬</div><h3>Видео</h3><p>Сцены, движение камеры и раскадровка</p></button>
+    <button class="tile" onclick="setType('Презентация');go('create')"><div class="big">📊</div><h3>Презентации</h3><p>Структура слайдов и оформление</p></button>
+    <button class="tile" onclick="setType('Документ');go('create')"><div class="big">📄</div><h3>Документы</h3><p>Рефераты, доклады и учебные материалы</p></button>
+  </div>
+  <div class="section-head"><div><h2>Твоя мастерская</h2><p>Личные файлы на этом устройстве</p></div><button class="btn secondary" onclick="go('workshop')">Открыть</button></div>
+  <div id="homeRecent" class="empty">Здесь появятся твои сохранённые работы.</div>
 </section>
 
-<section id="images" class="hidden">
-
-<button class="secondary back" onclick="goHome()">← Назад</button>
-
-<h1>Создание изображений</h1>
-<p class="muted">Выбери удобный способ создания изображения.</p>
-
-<div class="tabs">
-<button id="fastTab" class="active" onclick="setMode('fast')">Быстрое</button>
-<button id="detailTab" onclick="setMode('detail')">Подробное</button>
-</div>
-
-<div id="fastMode">
-<h2 class="section-title">Выбери шаблон</h2>
-
-<div class="templates">
-
-<div class="template" onclick="chooseTemplate(this,'Профессиональный реалистичный портрет молодого человека, естественное освещение, детальная кожа, кинематографическая фотография.')">
-<div class="emoji">👤</div><h3>Портрет</h3><p>Реалистичные портреты людей.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Элегантная девушка в роскошном вечернем платье, профессиональная фотосессия, мягкое студийное освещение.')">
-<div class="emoji">💃</div><h3>Модельная съёмка</h3><p>Мода и красивые фотосессии.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Могущественный маг в древнем замке, светящаяся магическая энергия вокруг рук, эпическое фэнтези.')">
-<div class="emoji">🧙</div><h3>Магия</h3><p>Маги, заклинания и волшебство.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Древний дракон над величественным средневековым замком, эпический фантастический пейзаж.')">
-<div class="emoji">🐉</div><h3>Драконы</h3><p>Мифические существа и легенды.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Спортивный автомобиль на мокрой ночной улице, отражения неоновых огней, кинематографическая фотография.')">
-<div class="emoji">🏎️</div><h3>Суперкары</h3><p>Спортивные и дорогие автомобили.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Футуристический автомобиль будущего, необычный дизайн, технологичный мегаполис.')">
-<div class="emoji">🚘</div><h3>Авто будущего</h3><p>Фантастические машины.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Заброшенная больница ночью, густой туман, зловещая атмосфера, реалистичный хоррор.')">
-<div class="emoji">🏚️</div><h3>Заброшенные места</h3><p>Мрачные и пугающие локации.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Таинственное существо с горящими глазами в тёмном лесу, атмосферный кинематографический хоррор.')">
-<div class="emoji">👹</div><h3>Монстры</h3><p>Ужасные существа и чудовища.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Огромный футуристический город будущего, неоновые вывески, летающий транспорт, киберпанк.')">
-<div class="emoji">🌃</div><h3>Киберпанк</h3><p>Города будущего.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Футуристический робот с детализированной металлической бронёй, научная фантастика.')">
-<div class="emoji">🤖</div><h3>Роботы</h3><p>Искусственный интеллект и технологии.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Великолепный горный водопад среди зелёного леса, солнечные лучи, фотореализм.')">
-<div class="emoji">🏞️</div><h3>Природа</h3><p>Красивые пейзажи планеты.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Сказочный зимний лес, заснеженные деревья, мягкий свет луны, атмосферная фотография.')">
-<div class="emoji">❄️</div><h3>Зима</h3><p>Снежные пейзажи и мороз.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Милый реалистичный котёнок с большими глазами, мягкий солнечный свет, детальная фотография.')">
-<div class="emoji">🐈</div><h3>Кошки</h3><p>Милые и необычные коты.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Величественный белый волк на вершине заснеженной горы, драматическое освещение, фотореализм.')">
-<div class="emoji">🐺</div><h3>Дикие животные</h3><p>Животные в естественной среде.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Красивый японский аниме-персонаж, выразительные глаза, детализированная одежда, качественная иллюстрация.')">
-<div class="emoji">🌸</div><h3>Аниме</h3><p>Персонажи в аниме-стиле.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Эпическая битва двух могущественных фантастических воинов, магические атаки, динамичная композиция.')">
-<div class="emoji">⚔️</div><h3>Аниме-битвы</h3><p>Сражения и сильные персонажи.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Роскошный современный особняк на берегу моря, панорамные окна, архитектурная фотография.')">
-<div class="emoji">🏡</div><h3>Архитектура</h3><p>Дома, здания и интерьеры.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Великолепный древний дворец восточной архитектуры, декоративные орнаменты, золотой свет.')">
-<div class="emoji">🕌</div><h3>Восточная архитектура</h3><p>Дворцы и исторические здания.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Красиво оформленный ресторанный стол с изысканными блюдами, профессиональная фуд-фотография.')">
-<div class="emoji">🍽️</div><h3>Еда</h3><p>Аппетитные фотографии блюд.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Роскошный десерт с шоколадом и свежими ягодами, макросъёмка, профессиональная фотография еды.')">
-<div class="emoji">🍰</div><h3>Десерты</h3><p>Торты, сладости и выпечка.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Стильная современная одежда на профессиональной модели, модная редакционная фотосессия.')">
-<div class="emoji">👗</div><h3>Мода</h3><p>Одежда и стиль.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Элегантные золотые часы на тёмном роскошном фоне, рекламная предметная фотография.')">
-<div class="emoji">💎</div><h3>Предметная съёмка</h3><p>Реклама товаров и аксессуаров.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Необычная планета с кольцами в глубоком космосе, далёкие галактики и звёзды, научная фантастика.')">
-<div class="emoji">🪐</div><h3>Космос</h3><p>Планеты, галактики и вселенная.</p></div>
-
-<div class="template" onclick="chooseTemplate(this,'Древний воин в исторических доспехах на фоне величественного города, эпическая историческая реконструкция.')">
-<div class="emoji">🏛️</div><h3>История</h3><p>Древние цивилизации и эпохи.</p></div>
-
-</div>
-
-<div id="detailMode" class="hidden">
-<h2 class="section-title">Подробная настройка</h2>
-<p class="muted">Опиши свою идею. Можно смешивать разные стили и жанры.</p>
-</div>
-
-<div class="panel" style="margin-top:22px">
-<div class="helper">
-<h3>✨ Помощник описания ZIRK</h3>
-<p class="muted">Напиши простыми словами свою идею, а помощник сделает из неё подробный запрос.</p>
-
-<label for="idea">Твоя идея</label>
-<textarea id="idea" placeholder="Например: красивая машина возле замка"></textarea>
-
-<label for="styleChoice">Выбери стиль</label>
-<select id="styleChoice">
-<option value="real">Фотореализм</option>
-<option value="anime">Аниме</option>
-<option value="fantasy">Фэнтези</option>
-<option value="cyber">Киберпанк</option>
-<option value="horror">Хоррор</option>
-<option value="cinema">Кинематографический</option>
-<option value="art">Цифровая иллюстрация</option>
-</select>
-
-<button class="primary" onclick="improvePrompt()">Улучшить описание ✨</button>
-<p id="helperStatus" class="notice">Готов помочь с твоей идеей.</p>
-</div>
-<label for="prompt">Опиши, что ты хочешь создать</label>
-<textarea id="prompt" placeholder="Например: красивый замок на вершине горы, закат, реалистичный стиль..."></textarea>
-
-<label>Добавить фотографию-образец</label>
-<label class="upload">
-📷 Выбрать фотографию
-<input type="file" id="reference" accept="image/*" onchange="showPreview(event)">
-</label>
-<img id="preview" alt="Предпросмотр фотографии">
-
-<button class="primary" onclick="generate()">Создать изображение</button>
-
-<p class="notice">Интерфейс пока находится в разработке. Генерация будет подключена после выбора бесплатной модели ИИ.</p>
-</div>
-
+<section class="page" id="create">
+  <div class="panel"><div class="row between"><div><h3>Создание нового проекта</h3><div class="muted small">Выбери формат и подготовь задание</div></div><span class="chip active">Шаг 1 · Идея</span></div>
+    <div class="field"><label>Что создаём?</label><div class="chips" id="typeChips"><button class="chip active" data-type="Изображение">🖼 Изображение</button><button class="chip" data-type="Видео">🎬 Видео</button><button class="chip" data-type="Презентация">📊 Презентация</button><button class="chip" data-type="Документ">📄 Документ</button></div></div>
+    <div class="field"><label>Режим</label><div class="chips"><button class="chip active" id="quickMode" onclick="mode('quick')">Быстрое</button><button class="chip" id="detailMode" onclick="mode('detail')">Подробное</button></div></div>
+    <div class="field"><label>Категория идей</label><select id="category" onchange="renderTemplates()"><option>Популярное</option><option>Портреты и люди</option><option>Природа и пейзажи</option><option>Фантастика и фэнтези</option><option>Архитектура и интерьер</option><option>Предметы и реклама</option><option>Аниме и иллюстрации</option><option>Игры и персонажи</option></select></div>
+    <div class="field"><label>Готовые идеи — нажми, чтобы использовать</label><div class="template-grid" id="templates"></div></div>
+    <div class="field"><label for="prompt">Опиши, что хочешь получить</label><textarea id="prompt" placeholder="Например: реалистичный портрет путешественника в горах на закате, кинематографичный свет..."></textarea></div>
+    <div class="two">
+      <div class="field"><label for="style">Стиль</label><select id="style"><option>Реализм</option><option>Кинематографичный</option><option>Фэнтези</option><option>Аниме</option><option>3D</option><option>Живопись</option><option>Минимализм</option><option>Свой стиль</option></select></div>
+      <div class="field"><label for="ratio">Формат</label><select id="ratio"><option>Квадратный 1:1</option><option>Вертикальный 9:16</option><option>Горизонтальный 16:9</option><option>Портрет 4:5</option></select></div>
+    </div>
+    <div class="field"><label>Референс-фото (необязательно)</label><label class="file-label">＋ Выбрать изображение<input type="file" id="reference" accept="image/*"></label><div id="refPreview" class="small muted"></div></div>
+        <div class="notice"><strong>Помощник описания.</strong> Он может структурировать твою идею прямо в браузере. Это не подключённая нейросеть и не отправляет запрос на сервер.</div>
+    <div class="two">
+      <div class="field"><label for="idea">Коротко: что ты представляешь?</label><input id="idea" placeholder="Например: волк-защитник в снежном лесу"></div>
+      <div class="field"><label for="mood">Настроение / атмосфера</label><select id="mood"><option>На усмотрение</option><option>Мрачная и загадочная</option><option>Светлая и спокойная</option><option>Эпичная и мощная</option><option>Радостная и яркая</option><option>Реалистичная</option></select></div>
+    </div>
+    <button class="btn secondary" onclick="improvePrompt()">✦ Улучшить описание</button>
+    <div class="field"><label for="negative">Чего не должно быть? (необязательно)</label><input id="negative" placeholder="Например: размытость, лишние пальцы, текст"></div>
+    <div class="row"><button class="btn" onclick="createProject()">Подготовить проект</button><button class="btn ghost" onclick="clearCreate()">Очистить</button></div>
+    <div id="createResult" class="notice hidden"></div>
+  </div>
 </section>
 
+<section class="page" id="editor">
+  <div class="section-head"><div><h2>Редактор изображений</h2><p>Локальные инструменты — изображение не отправляется на сервер</p></div></div>
+  <div class="editor-layout">
+    <div class="panel"><div class="row between"><h3>Холст</h3><label class="file-label">＋ Открыть фото<input type="file" id="editFile" accept="image/*"></label></div><div class="canvas-wrap"><canvas id="canvas" width="900" height="650"></canvas><div id="canvasEmpty" class="muted small">Загрузи фотографию, чтобы начать редактирование.</div></div><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="rotateImage()">↻ Повернуть</button><button class="btn secondary" onclick="resetFilters()">Сбросить эффекты</button><button class="btn" onclick="downloadCanvas()">Скачать результат</button></div></div>
+    <div class="panel"><h3>Настройки изображения</h3><div class="field"><label>Яркость <span id="brightVal">100%</span></label><input class="range" id="bright" type="range" min="0" max="200" value="100" oninput="applyFilters()"></div><div class="field"><label>Контраст <span id="contrastVal">100%</span></label><input class="range" id="contrast" type="range" min="0" max="200" value="100" oninput="applyFilters()"></div><div class="field"><label>Насыщенность <span id="satVal">100%</span></label><input class="range" id="sat" type="range" min="0" max="200" value="100" oninput="applyFilters()"></div><div class="field"><label>Размытие <span id="blurVal">0px</span></label><input class="range" id="blur" type="range" min="0" max="10" value="0" oninput="applyFilters()"></div><div class="field"><label>Фильтр</label><select id="filter" onchange="applyFilters()"><option value="none">Обычный</option><option value="grayscale(1)">Чёрно-белый</option><option value="sepia(1)">Сепия</option><option value="hue-rotate(80deg)">Цветовой сдвиг</option><option value="invert(1)">Негатив</option></select></div><div class="notice">Обрезка, удаление объектов, замена фона, одежды и ИИ-дорисовка пока не подключены. Для них потребуется отдельная модель и сервер.</div></div>
+  </div>
+</section>
+
+<section class="page" id="workshop">
+  <div class="section-head"><div><h2>Мастерская</h2><p>Твои локально сохранённые проекты</p></div><button class="btn ghost" onclick="clearWorkshop()">Очистить мастерскую</button></div>
+  <div id="workshopList" class="empty">Пока здесь пусто. Подготовь проект и сохрани его.</div>
+</section>
+
+<section class="page" id="community">
+  <div class="hero"><div class="eyebrow">Сообщество ZIRK</div><h1>Показывай идеи и вдохновляй других.</h1><p>Публичная лента, друзья, лайки и комментарии появятся после подключения общей базы данных и авторизации.</p></div>
+  <div class="panel" style="margin-top:16px"><h3>Публикации</h3><div class="notice">Демонстрационный экран. Сейчас публикации не отправляются в интернет и не видны другим пользователям.</div><div class="field"><label>Текст будущей публикации</label><textarea id="postText" placeholder="Расскажи о своей работе..."></textarea></div><button class="btn" onclick="demoAction('Публикация')">Подготовить публикацию</button></div>
+  <div class="panel"><h3>Как будет работать приватность</h3><p class="muted small">Публичная работа доступна всем пользователям. Приватная — только подтверждённым друзьям. Для настоящей защиты доступ должен проверяться сервером, а не только скрываться на странице.</p></div>
+</section>
+
+<section class="page" id="messages">
+  <div class="panel"><h2>Сообщения</h2><p class="muted">Личные и групповые чаты, обмен изображениями, ссылками и публикациями планируются в следующих этапах.</p><div class="notice">Чаты пока не подключены. Не вводи здесь личные или конфиденциальные данные.</div><div class="empty">У тебя пока нет подключённых диалогов.</div></div>
+</section>
+
+<section class="page" id="profile">
+  <div class="panel"><h2>Профиль</h2><p class="muted small">Локальная карточка профиля для предварительного просмотра. Настоящая регистрация ещё не подключена.</p><div class="two"><div class="field"><label>Имя или ник</label><input id="nickname" placeholder="Твой ник"></div><div class="field"><label>О себе</label><input id="about" placeholder="Немного о себе"></div></div><button class="btn" onclick="saveProfile()">Сохранить на устройстве</button><div id="profileMsg" class="notice hidden"></div></div>
+    <div class="panel"><h3>Настройки и будущие возможности</h3><div class="cards"><div class="mini-card"><h4>Аккаунт</h4><p>Регистрация и вход — позже</p></div><div class="mini-card"><h4>Мастерская</h4><p>Локальное хранение в браузере</p></div><div class="mini-card"><h4>Баланс</h4><p>Платежи и попытки не включены</p></div></div></div>
+</section>
+
+<section class="page" id="help">
+  <div class="panel"><h2>Помощь и обратная связь</h2><p class="muted">Опиши проблему или идею. В этой версии форма только подготовит текст на твоём устройстве и никуда его не отправит.</p><div class="field"><label>Тип обращения</label><select id="helpType"><option>Ошибка на сайте</option><option>Предложение улучшения</option><option>Жалоба на публикацию</option><option>Жалоба на пользователя</option><option>Другой вопрос</option></select></div><div class="field"><label>Описание</label><textarea id="helpText" placeholder="Опиши подробно, что произошло..."></textarea></div><button class="btn" onclick="prepareHelp()">Подготовить обращение</button><div id="helpResult" class="notice hidden"></div></div>
+  <div class="panel"><h3>Что ещё не работает?</h3><p class="muted small">Регистрация, серверное хранение, синхронизация между устройствами, генерация изображений и видео, ИИ-редактирование, друзья, чаты, публикации и админ-панель требуют backend и подключения моделей. Сейчас они не имитируются как работающие.</p></div>
+</section>
 </main>
-
-<footer>ZIRK AI © 2026</footer>
+</div>
 
 <script>
-function openImages(){
-document.getElementById('home').classList.add('hidden');
-document.getElementById('images').classList.remove('hidden');
-window.scrollTo(0,0);
-}
-
-function goHome(){
-document.getElementById('images').classList.add('hidden');
-document.getElementById('home').classList.remove('hidden');
-window.scrollTo(0,0);
-}
-
-function setMode(mode){
-document.getElementById('fastMode').classList.toggle('hidden',mode!=='fast');
-document.getElementById('detailMode').classList.toggle('hidden',mode!=='detail');
-document.getElementById('fastTab').classList.toggle('active',mode==='fast');
-document.getElementById('detailTab').classList.toggle('active',mode==='detail');
-}
-
-function chooseTemplate(element,text){
-document.querySelectorAll('.template').forEach(x=>x.classList.remove('selected'));
-element.classList.add('selected');
-document.getElementById('prompt').value=text;
-}
-
-function showPreview(event){
-const file=event.target.files[0];
-if(!file)return;
-const preview=document.getElementById('preview');
-preview.src=URL.createObjectURL(file);
-preview.style.display='block';
-}
-
-function improvePrompt(){
-const idea=document.getElementById('idea').value.trim();
-const style=document.getElementById('styleChoice').value;
-const status=document.getElementById('helperStatus');
-
-if(!idea){
-status.textContent='Сначала напиши свою идею.';
-return;
-}
-
-const styles={
-real:'Фотореализм, высокая детализация, естественное освещение, реалистичные текстуры.',
-anime:'Японский аниме-стиль, выразительные детали, красивая композиция, качественная иллюстрация.',
-fantasy:'Эпическое фэнтези, магическая атмосфера, фантастические детали, впечатляющая композиция.',
-cyber:'Киберпанк, неоновые огни, футуристические детали, технологическая атмосфера.',
-horror:'Мрачная атмосфера хоррора, драматическое освещение, загадочные детали.',
-cinema:'Кинематографический стиль, выразительный ракурс, профессиональное освещение, глубокая композиция.',
-art:'Цифровая иллюстрация, художественные детали, выразительные цвета, профессиональная композиция.'
+const titles={home:'Главная',create:'Создание',editor:'Редактор',workshop:'Мастерская',community:'Сообщество',messages:'Сообщения',profile:'Профиль',help:'Помощь'};
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('pageTitle').textContent=titles[page]||'ZIRK AI';if(page==='workshop')renderWorkshop();if(page==='home')renderHome();window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+let currentType='Изображение',currentMode='quick',selectedTemplate='';
+function setType(type){currentType=type;document.querySelectorAll('#typeChips .chip').forEach(b=>b.classList.toggle('active',b.dataset.type===type));}
+document.querySelectorAll('#typeChips .chip').forEach(b=>b.addEventListener('click',()=>setType(b.dataset.type)));
+function mode(m){currentMode=m;document.getElementById('quickMode').classList.toggle('active',m==='quick');document.getElementById('detailMode').classList.toggle('active',m==='detail');}
+const templateData={
+'Популярное':[['Портрет в кинематографичном свете','Портрет человека, мягкий свет, высокая детализация'],['Город будущего','Футуристичный город, неоновые огни, масштабная архитектура'],['Фэнтези-герой','Могущественный герой в фантастическом мире'],['Уютный интерьер','Современная уютная комната, естественное освещение'],['Дикая природа','Красивый природный пейзаж, реалистичные детали'],['Рекламный продукт','Стильная предметная фотография для рекламы']],
+'Портреты и люди':[['Кинопортрет','Реалистичный портрет, выразительный взгляд, драматический свет'],['Путешественник','Портрет путешественника на фоне гор'],['Исторический образ','Человек в историческом костюме, достоверные детали'],['Фэшн-съёмка','Модная студийная фотография, профессиональный свет']],
+'Природа и пейзажи':[['Горное озеро','Кристально чистое озеро среди гор на рассвете'],['Лесной туман','Таинственный лес, туман, лучи солнца'],['Космический пейзаж','Необычная планета, звёзды и далёкие галактики'],['Пустыня','Бескрайние песчаные дюны на закате']],
+'Фантастика и фэнтези':[['Древний дракон','Древний дракон над фантастическим королевством'],['Магический лес','Сказочный лес с волшебным свечением'],['Космический воин','Футуристичный воин в детализированной броне'],['Затерянный храм','Древний храм среди опасных джунглей']],
+'Архитектура и интерьер':[['Дом мечты','Современный загородный дом, архитектурная визуализация'],['Минималистичная комната','Светлый минималистичный интерьер'],['Футуристический город','Городская архитектура будущего'],['Старинная улица','Атмосферная европейская улочка']],
+'Предметы и реклама':[['Часы премиум-класса','Премиальные часы на лаконичном фоне'],['Парфюм','Элегантный флакон духов, рекламная фотография'],['Авто будущего','Концептуальный автомобиль будущего'],['Предметная съёмка','Студийная предметная фотография']],
+'Аниме и иллюстрации':[['Герой аниме','Оригинальный герой в выразительном аниме-стиле'],['Фэнтези-иллюстрация','Детализированная иллюстрация фантастического мира'],['Чиби-персонаж','Милый стилизованный персонаж'],['Манга-сцена','Динамичная чёрно-белая манга-сцена']],
+  'Игры и персонажи':[['Игровой персонаж','Оригинальный игровой персонаж, полный рост'],['Фэнтези-броня','Детализированная броня героя'],['Игровая локация','Атмосферная локация для приключенческой игры'],['Босс игры','Эпичный фантастический противник']]
 };
-
-const result=idea+'. '+styles[style]+' Высокое качество изображения, гармоничная композиция, внимание к деталям.';
-
-document.getElementById('prompt').value=result;
-status.textContent='Готово! Подробное описание добавлено ниже. Можешь его изменить.';
-document.getElementById('prompt').scrollIntoView({behavior:'smooth',block:'center'});
-}
-  function generate(){
-const prompt=document.getElementById('prompt').value.trim();
-if(!prompt){
-alert('Сначала опиши изображение или выбери шаблон.');
-return;
-}
-alert('Интерфейс готов. Подключение модели ИИ будет следующим этапом.');
-}
+function renderTemplates(){const cat=document.getElementById('category').value;const arr=templateData[cat]||templateData['Популярное'];document.getElementById('templates').innerHTML=arr.map((t,i)=>`<button class="template" onclick="chooseTemplate(${i})"><b>${t[0]}</b><span>${t[1]}</span></button>`).join('');window.currentTemplates=arr;}
+function chooseTemplate(i){const t=window.currentTemplates[i];document.getElementById('prompt').value=t[1];selectedTemplate=t[0];document.querySelectorAll('.template').forEach((e,n)=>e.classList.toggle('selected',n===i));}
+function improvePrompt(){const idea=document.getElementById('idea').value.trim();if(!idea){alert('Сначала напиши короткую идею.');return;}const mood=document.getElementById('mood').value;const style=document.getElementById('style').value;const extra=currentMode==='detail'?'Композиция продумана, важные детали чёткие, фон гармонично дополняет главный объект.':'Чёткая композиция, качественные детали, гармоничный свет.';document.getElementById('prompt').value=`${idea}. Стиль: ${style}. Атмосфера: ${mood}. ${extra} Высокое качество изображения.`;}
+document.getElementById('reference').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;document.getElementById('refPreview').textContent='Выбрано: '+f.name+' (файл используется только как локальный референс в этой вкладке).';});
+function getProjects(){try{return JSON.parse(localStorage.getItem('zirk_projects')||'[]')}catch(e){return []}}
+function saveProjects(p){try{localStorage.setItem('zirk_projects',JSON.stringify(p));return true}catch(e){alert('Не удалось сохранить: возможно, память браузера заполнена.');return false}}
+function createProject(){const prompt=document.getElementById('prompt').value.trim();if(!prompt){alert('Добавь описание проекта.');return;}const item={id:Date.now(),type:currentType,title:selectedTemplate||prompt.slice(0,42),prompt,style:document.getElementById('style').value,ratio:document.getElementById('ratio').value,negative:document.getElementById('negative').value,created:new Date().toLocaleString('ru-RU')};const p=getProjects();p.unshift(item);if(saveProjects(p)){const r=document.getElementById('createResult');r.classList.remove('hidden');r.textContent='Проект сохранён в мастерской на этом устройстве. Реальная генерация пока не подключена.';}}
+function clearCreate(){['prompt','idea','negative'].forEach(id=>document.getElementById(id).value='');document.getElementById('createResult').classList.add('hidden');selectedTemplate='';}
+function renderWorkshop(){const p=getProjects(),el=document.getElementById('workshopList');if(!p.length){el.className='empty';el.textContent='Пока здесь пусто. Подготовь проект и сохрани его.';return;}el.className='cards';el.innerHTML=p.map(x=>`<article class="mini-card"><div class="row between"><span class="chip">${esc(x.type)}</span><span class="small muted">${esc(x.created)}</span></div><h4 style="margin-top:12px">${esc(x.title)}</h4><p>${esc(x.prompt)}</p><p style="margin-top:8px">Стиль: ${esc(x.style)} · ${esc(x.ratio)}</p><div class="row" style="margin-top:12px"><button class="btn secondary" onclick="loadProject(${x.id})">Открыть</button><button class="btn ghost" onclick="deleteProject(${x.id})">Удалить</button></div></article>`).join('');}
+function renderHome(){const p=getProjects(),el=document.getElementById('homeRecent');if(!p.length){el.className='empty';el.textContent='Здесь появятся твои сохранённые работы.';return;}el.className='cards';el.innerHTML=p.slice(0,3).map(x=>`<div class="mini-card"><span class="chip">${esc(x.type)}</span><h4 style="margin-top:9px">${esc(x.title)}</h4><p>${esc(x.prompt)}</p></div>`).join('');}
+function loadProject(id){const x=getProjects().find(a=>a.id===id);if(!x)return;setType(x.type);document.getElementById('prompt').value=x.prompt;document.getElementById('style').value=x.style;document.getElementById('ratio').value=x.ratio;document.getElementById('negative').value=x.negative||'';go('create');}
+function deleteProject(id){saveProjects(getProjects().filter(x=>x.id!==id));renderWorkshop();}
+function clearWorkshop(){if(confirm('Удалить все локально сохранённые проекты?')){saveProjects([]);renderWorkshop();renderHome();}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function demoAction(name){alert(name+': этот раздел пока демонстрационный. Серверная функция ещё не подключена.');}
+function saveProfile(){try{localStorage.setItem('zirk_profile',JSON.stringify({nickname:document.getElementById('nickname').value,about:document.getElementById('about').value}));const m=document.getElementById('profileMsg');m.classList.remove('hidden');m.textContent='Профиль сохранён только в этом браузере.';}catch(e){alert('Не удалось сохранить профиль.');}}
+function prepareHelp(){const t=document.getElementById('helpType').value,body=document.getElementById('helpText').value.trim();if(!body){alert('Напиши описание обращения.');return;}const m=document.getElementById('helpResult');m.classList.remove('hidden');m.textContent='Обращение подготовлено: '+t+'. Сейчас оно не отправлено разработчику.';}
+renderTemplates();renderHome();
+let sourceImage=null,rotation=0;
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d');
+document.getElementById('editFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{sourceImage=img;rotation=0;document.getElementById('canvasEmpty').classList.add('hidden');drawCanvas();};img.src=URL.createObjectURL(f);});
+function drawCanvas(){if(!sourceImage)return;const sideways=Math.abs(rotation)%180===90;const maxW=1400,maxH=1100;let w=sourceImage.naturalWidth,h=sourceImage.naturalHeight;if(sideways)[w,h]=[h,w];const scale=Math.min(1,maxW/w,maxH/h);canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale);ctx.save();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rotation*Math.PI/180);const dw=Math.round(sourceImage.naturalWidth*scale),dh=Math.round(sourceImage.naturalHeight*scale);ctx.filter=`brightness(${document.getElementById('bright').value}%) contrast(${document.getElementById('contrast').value}%) saturate(${document.getElementById('sat').value}%) blur(${document.getElementById('blur').value}px) ${document.getElementById('filter').value}`;ctx.drawImage(sourceImage,-dw/2,-dh/2,dw,dh);ctx.restore();}
+function applyFilters(){['bright','contrast','sat','blur'].forEach((id,i)=>{const v=document.getElementById(id).value;document.getElementById(['brightVal','contrastVal','satVal','blurVal'][i]).textContent=v+(id==='blur'?'px':'%');});drawCanvas();}
+function rotateImage(){if(!sourceImage)return;rotation=(rotation+90)%360;drawCanvas();}
+function resetFilters(){['bright','contrast','sat','blur'].forEach((id,i)=>document.getElementById(id).value=[100,100,100,0][i]);document.getElementById('filter').value='none';applyFilters();}
+function downloadCanvas(){if(!sourceImage){alert('Сначала загрузи изображение.');return;}const a=document.createElement('a');a.download='zirk-ai-edit.png';a.href=canvas.toDataURL('image/png');a.click();}
 </script>
-
 </body>
 </html>
