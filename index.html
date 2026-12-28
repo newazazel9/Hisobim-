@@ -1,98 +1,207 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HISOBIM</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111b">
+<title>ZIRK AI — Твори без границ</title>
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f1f4f8;
-            color: #202b3c;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        header {
-            background: #173b67;
-            color: white;
-            padding: 22px 18px;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #10111b;
+    color: #ffffff;
+}
 
-        header h1 {
-            margin: 0;
-            font-size: 27px;
-        }
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #292a3a;
+}
 
-        header p {
-            margin-bottom: 0;
-            color: #d5e2f2;
-        }
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 
-        main {
-            padding: 18px;
-        }
+.logo span {
+    color: #a78bfa;
+}
 
-        .welcome {
-            margin-bottom: 20px;
-        }
+.menu-button {
+    background: #242538;
+    border: 1px solid #393a50;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
 
-        .menu {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 28px 18px;
+}
 
-        .item {
-            background: white;
-            padding: 22px 12px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 2px 8px #0000000d;
-            font-size: 16px;
-            font-weight: bold;
-            min-height: 95px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+.hero {
+    text-align: center;
+    padding: 35px 10px 30px;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #78869a;
-            font-size: 13px;
-        }
-    </style>
+.hero h1 {
+    font-size: clamp(32px, 8vw, 49px);
+    margin: 0 0 15px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #a5a6b8;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.section-title {
+    font-size: 21px;
+    margin: 20px 0 15px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+}
+
+.tool {
+    background: #1b1c2b;
+    border: 1px solid #303146;
+    border-radius: 16px;
+    padding: 20px 15px;
+    min-height: 145px;
+}
+
+.tool .emoji {
+    font-size: 30px;
+    margin-bottom: 13px;
+}
+
+.tool h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.tool p {
+    color: #a5a6b8;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.info {
+    margin-top: 25px;
+    background: #1b1c2b;
+    border: 1px solid #303146;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.info h3 {
+    margin-top: 0;
+}
+
+.info p {
+    color: #a5a6b8;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #77798e;
+    font-size: 12px;
+    border-top: 1px solid #292a3a;
+    margin-top: 35px;
+}
+
+@media (max-width: 380px) {
+    .tools {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <header>
-    <h1>HISOBIM</h1>
-    <p>Система управления торговлей</p>
+    <div class="logo">ZIRK <span>AI</span></div>
+    <button class="menu-button">Меню ☰</button>
 </header>
 
 <main>
-    <div class="welcome">
-        <h2>Главное меню</h2>
-        <p>Добро пожаловать!</p>
-    </div>
 
-    <div class="menu">
-        <div class="item">📦 Товары</div>
-        <div class="item">🛒 Продажи</div>
-        <div class="item">🏬 Склад</div>
-        <div class="item">💰 Финансы</div>
-        <div class="item">📊 Отчёты</div>
-        <div class="item">⚙️ Настройки</div>
-    </div>
+    <section class="hero">
+        <h1>Твори <span>без границ</span></h1>
+        <p>
+            Твои идеи — наши возможности.
+            Создавай изображения, видео,
+            презентации и многое другое с помощью ИИ.
+        </p>
+    </section>
+
+    <h2 class="section-title">Что ты хочешь создать?</h2>
+
+    <section class="tools">
+
+        <div class="tool">
+            <div class="emoji">🎨</div>
+            <h3>Изображения</h3>
+            <p>Создавай удивительные фотографии и иллюстрации.</p>
+        </div>
+
+        <div class="tool">
+            <div class="emoji">🎬</div>
+            <h3>Видео</h3>
+            <p>Превращай свои идеи в видеоролики.</p>
+        </div>
+
+        <div class="tool">
+            <div class="emoji">📊</div>
+            <h3>Презентации</h3>
+            <p>Создавай красивые презентации для работы и учёбы.</p>
+        </div>
+
+        <div class="tool">
+            <div class="emoji">📄</div>
+            <h3>Документы</h3>
+            <p>Готовь рефераты, доклады и другие материалы.</p>
+        </div>
+
+    </section>
+
+    <section class="info">
+        <h3>✨ Твоя творческая мастерская</h3>
+        <p>
+            Все твои будущие проекты, изображения,
+            видео и идеи будут собраны в одном месте.
+        </p>
+    </section>
+
 </main>
 
 <footer>
-    HISOBIM © 2026
+    ZIRK AI © 2026
+    <p>Создавай. Экспериментируй. Воплощай идеи.</p>
 </footer>
 
 </body>
