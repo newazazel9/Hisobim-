@@ -6,7 +6,24 @@
 <meta name="theme-color" content="#10111b">
 <title>ZIRK AI</title>
 
-<style>
+.helper{
+background:#222238;
+border:1px solid #7653c8;
+border-radius:15px;
+padding:16px;
+margin-bottom:22px;
+}
+.helper h3{margin-top:0}
+.helper select{
+width:100%;
+background:#11121e;
+color:white;
+border:1px solid #393a50;
+border-radius:11px;
+padding:13px;
+font:inherit;
+}
+  <style>
 *{box-sizing:border-box}
 body{margin:0;background:#10111b;color:white;font-family:Arial,sans-serif}
 header{padding:18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303146}
@@ -193,6 +210,27 @@ footer{text-align:center;padding:30px;color:#77798e;font-size:12px}
 </div>
 
 <div class="panel" style="margin-top:22px">
+<div class="helper">
+<h3>✨ Помощник описания ZIRK</h3>
+<p class="muted">Напиши простыми словами свою идею, а помощник сделает из неё подробный запрос.</p>
+
+<label for="idea">Твоя идея</label>
+<textarea id="idea" placeholder="Например: красивая машина возле замка"></textarea>
+
+<label for="styleChoice">Выбери стиль</label>
+<select id="styleChoice">
+<option value="real">Фотореализм</option>
+<option value="anime">Аниме</option>
+<option value="fantasy">Фэнтези</option>
+<option value="cyber">Киберпанк</option>
+<option value="horror">Хоррор</option>
+<option value="cinema">Кинематографический</option>
+<option value="art">Цифровая иллюстрация</option>
+</select>
+
+<button class="primary" onclick="improvePrompt()">Улучшить описание ✨</button>
+<p id="helperStatus" class="notice">Готов помочь с твоей идеей.</p>
+</div>
 <label for="prompt">Опиши, что ты хочешь создать</label>
 <textarea id="prompt" placeholder="Например: красивый замок на вершине горы, закат, реалистичный стиль..."></textarea>
 
@@ -248,7 +286,33 @@ preview.src=URL.createObjectURL(file);
 preview.style.display='block';
 }
 
-function generate(){
+function improvePrompt(){
+const idea=document.getElementById('idea').value.trim();
+const style=document.getElementById('styleChoice').value;
+const status=document.getElementById('helperStatus');
+
+if(!idea){
+status.textContent='Сначала напиши свою идею.';
+return;
+}
+
+const styles={
+real:'Фотореализм, высокая детализация, естественное освещение, реалистичные текстуры.',
+anime:'Японский аниме-стиль, выразительные детали, красивая композиция, качественная иллюстрация.',
+fantasy:'Эпическое фэнтези, магическая атмосфера, фантастические детали, впечатляющая композиция.',
+cyber:'Киберпанк, неоновые огни, футуристические детали, технологическая атмосфера.',
+horror:'Мрачная атмосфера хоррора, драматическое освещение, загадочные детали.',
+cinema:'Кинематографический стиль, выразительный ракурс, профессиональное освещение, глубокая композиция.',
+art:'Цифровая иллюстрация, художественные детали, выразительные цвета, профессиональная композиция.'
+};
+
+const result=idea+'. '+styles[style]+' Высокое качество изображения, гармоничная композиция, внимание к деталям.';
+
+document.getElementById('prompt').value=result;
+status.textContent='Готово! Подробное описание добавлено ниже. Можешь его изменить.';
+document.getElementById('prompt').scrollIntoView({behavior:'smooth',block:'center'});
+}
+  function generate(){
 const prompt=document.getElementById('prompt').value.trim();
 if(!prompt){
 alert('Сначала опиши изображение или выбери шаблон.');
